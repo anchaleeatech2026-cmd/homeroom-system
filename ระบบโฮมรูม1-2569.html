@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบบริหารจัดการโฮมรูม</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+
+body{
+  font-family:sans-serif;
+  background:#f3f4f6;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom:20px;
+}
+
+.btn{
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn:hover{
+  opacity:0.9;
+}
+
+th,td{
+  border:1px solid #ccc;
+  padding:8px;
+  text-align:center;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  page-break-inside:auto;
+}
+
+tr{
+  page-break-inside:avoid;
+  page-break-after:auto;
+}
+
+.card{
+  page-break-inside:avoid;
+}
+
+textarea{
+  width:100%;
+  border:1px solid #ccc;
+  border-radius:10px;
+  padding:10px;
+}
+
+</style>
+</head>
+
+<body class="p-4">
+
+<div id="reportArea" class="max-w-6xl mx-auto">
+
+<div class="card">
+
+<h1 class="text-3xl font-bold text-center mb-2">
+ระบบบริหารจัดการโฮมรูม
+</h1>
+
+<p class="text-center text-gray-600 mb-6">
+แบบประเมินกิจกรรมโฮมรูมตามเกณฑ์การประกันคุณภาพการศึกษา
+</p>
+
+<div class="grid md:grid-cols-3 gap-4">
+
+<div>
+<label class="font-bold">ระดับการศึกษา</label>
+<select id="eduLevel"
+class="w-full border rounded-lg p-2"
+onchange="updateOptions()">
+<option value="ปวช.">ปวช.</option>
+<option value="ปวส.">ปวส.</option>
+</select>
+</div>
+
+<div>
+<label class="font-bold">ระดับชั้น</label>
+<select id="classLevel"
+class="w-full border rounded-lg p-2">
+</select>
+</div>
+
+<div>
+<label class="font-bold">ห้อง</label>
+<select id="room"
+class="w-full border rounded-lg p-2">
+</select>
+</div>
+
+<div>
+<label class="font-bold">สาขา</label>
+<select id="branch"
+class="w-full border rounded-lg p-2">
+</select>
+</div>
+
+<div>
+<label class="font-bold">ชื่อกิจกรรม</label>
+<input id="activity"
+class="w-full border rounded-lg p-2"
+placeholder="กรอกชื่อกิจกรรม">
+</div>
+
+<div>
+<label class="font-bold">วัน / เดือน / ปี</label>
+<input id="date"
+type="date"
+class="w-full border rounded-lg p-2">
+</div>
+
+<div>
+<label class="font-bold">ครูที่ปรึกษา</label>
+<input id="teacher"
+class="w-full border rounded-lg p-2"
+placeholder="ชื่อครูที่ปรึกษา">
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+<h2 class="text-xl font-bold mb-4">ตอนที่ 1 การประเมินพฤติกรรมและคุณลักษณะของผู้เรียน</h2>
+<table>
+<thead>
+<tr>
+<th>ลำดับ</th>
+<th>รายการประเมิน</th>
+<th>5</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody id="table1"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h2 class="text-xl font-bold mb-4">ตอนที่ 2 การประเมินคุณภาพการจัดกิจกรรม</h2>
+<table>
+<thead>
+<tr>
+<th>ลำดับ</th>
+<th>รายการประเมิน</th>
+<th>5</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody id="table2"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h2 class="text-xl font-bold mb-4">ตอนที่ 3 ผลลัพธ์ที่เกิดกับผู้เรียน</h2>
+
+<table>
+<thead>
+<tr>
+<th>ลำดับ</th>
+<th>รายการประเมิน</th>
+<th>มาก</th>
+<th>ปานกลาง</th>
+<th>น้อย</th>
+</tr>
+</thead>
+<tbody id="table3"></tbody>
+</table>
+
+</div>
+
+<div class="card">
+<h2 class="text-xl font-bold mb-4">ตอนที่ 4 ข้อเสนอแนะ</h2>
+
+<div class="mb-4">
+<label class="font-bold">จุดเด่นของกิจกรรม</label>
+<textarea rows="4"></textarea>
+</div>
+
+<div class="mb-4">
+<label class="font-bold">ปัญหา / อุปสรรค</label>
+<textarea rows="4"></textarea>
+</div>
+
+<div>
+<label class="font-bold">แนวทางพัฒนาในครั้งต่อไป</label>
+<textarea rows="4"></textarea>
+</div>
+
+</div>
+
+<div class="card">
+<h2 class="text-xl font-bold mb-4">สรุปคะแนน</h2>
+
+<div class="grid md:grid-cols-3 gap-4 text-center">
+
+<div class="bg-blue-100 p-4 rounded-xl">
+<p>คะแนนตอนที่ 1</p>
+<p id="score1" class="text-3xl font-bold">0</p>
+</div>
+
+<div class="bg-green-100 p-4 rounded-xl">
+<p>คะแนนตอนที่ 2</p>
+<p id="score2" class="text-3xl font-bold">0</p>
+</div>
+
+<div class="bg-yellow-100 p-4 rounded-xl">
+<p>คะแนนรวม</p>
+<p id="total" class="text-3xl font-bold">0</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="text-center mt-6 mb-10">
+
+<button class="btn"
+style="background:#2563eb"
+onclick="window.print()">
+พิมพ์รายงาน
+</button>
+
+<button class="btn"
+style="background:#dc2626"
+onclick="uploadPDF()">
+ส่งแบบประเมิน
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const questions1 = [
+"นักเรียนมีความรับผิดชอบต่อการเข้าร่วมกิจกรรม",
+"นักเรียนมีวินัยและปฏิบัติตามกฎระเบียบ",
+"นักเรียนมีความร่วมมือในการทำกิจกรรมกลุ่ม",
+"นักเรียนมีความกล้าแสดงออกและแสดงความคิดเห็น",
+"นักเรียนมีความเคารพต่อครูและเพื่อนร่วมชั้น",
+"นักเรียนสามารถนำความรู้จากกิจกรรมไปใช้ในชีวิตประจำวัน"
+];
+
+const questions2 = [
+"กิจกรรมมีความสอดคล้องกับการพัฒนาผู้เรียน",
+"รูปแบบกิจกรรมมีความเหมาะสมกับนักเรียน",
+"นักเรียนมีส่วนร่วมในการทำกิจกรรม",
+"กิจกรรมส่งเสริมคุณธรรม จริยธรรม และทักษะชีวิต",
+"ระยะเวลาในการจัดกิจกรรมเหมาะสม"
+];
+
+const questions3 = [
+"นักเรียนมีพฤติกรรมเชิงบวกเพิ่มขึ้น",
+"นักเรียนมีความสามัคคีในกลุ่ม",
+"นักเรียนมีทักษะชีวิตเพิ่มขึ้น"
+];
+
+function createTable(id,data){
+
+  let html = "";
+
+  data.forEach((item,index)=>{
+
+    html += `
+    <tr>
+      <td>${index+1}</td>
+      <td style="text-align:left">${item}</td>
+    `;
+
+    for(let i=5;i>=1;i--){
+
+      html += `
+      <td>
+      <input type="radio"
+      name="${id}_${index}"
+      value="${i}"
+      onchange="calculateScore()">
+      </td>
+      `;
+    }
+
+    html += `</tr>`;
+
+  });
+
+  document.getElementById(id).innerHTML = html;
+
+}
+
+createTable("table1",questions1);
+createTable("table2",questions2);
+
+function createTable3(){
+
+  let html = "";
+
+  questions3.forEach((item,index)=>{
+
+    html += `
+    <tr>
+      <td>${index+1}</td>
+      <td style="text-align:left">${item}</td>
+
+      <td>
+      <input type="radio"
+      name="table3_${index}"
+      value="3">
+      </td>
+
+      <td>
+      <input type="radio"
+      name="table3_${index}"
+      value="2">
+      </td>
+
+      <td>
+      <input type="radio"
+      name="table3_${index}"
+      value="1">
+      </td>
+
+    </tr>
+    `;
+
+  });
+
+  document.getElementById("table3").innerHTML = html;
+
+}
+
+createTable3();
+
+function calculateScore(){
+
+  let score1 = 0;
+  let score2 = 0;
+
+  document.querySelectorAll('#table1 input:checked')
+  .forEach(el=>{
+    score1 += parseInt(el.value);
+  });
+
+  document.querySelectorAll('#table2 input:checked')
+  .forEach(el=>{
+    score2 += parseInt(el.value);
+  });
+
+  document.getElementById("score1").innerText = score1;
+  document.getElementById("score2").innerText = score2;
+  document.getElementById("total").innerText = score1 + score2;
+
+}
+
+function updateOptions(){
+
+  const level =
+    document.getElementById("eduLevel").value;
+
+  const classLevel =
+    document.getElementById("classLevel");
+
+  const room =
+    document.getElementById("room");
+
+  const branch =
+    document.getElementById("branch");
+
+  classLevel.innerHTML = "";
+  room.innerHTML = "";
+  branch.innerHTML = "";
+
+  if(level === "ปวช."){
+
+    ["ปวช.1","ปวช.2","ปวช.3"]
+    .forEach(item=>{
+
+      classLevel.innerHTML +=
+      `<option>${item}</option>`;
+
+    });
+
+
+    [
+      "สาขาการบัญชี",
+      "สาขาโลจิสติกส์",
+      "สาขาเทคโนโลยีธุรกิจดิจิทัล"
+    ]
+    .forEach(item=>{
+
+      branch.innerHTML +=
+      `<option>${item}</option>`;
+
+    });
+
+  }
+
+  if(level === "ปวส."){
+
+    ["ปวส.1","ปวส.2"]
+    .forEach(item=>{
+
+      classLevel.innerHTML +=
+      `<option>${item}</option>`;
+
+    });
+
+    [
+      "สาขาการบัญชี",
+      "สาขาโลจิสติกส์และซัพพลายเชน",
+      "สาขาเทคโนโลยีธุรกิจดิจิทัล"
+    ]
+    .forEach(item=>{
+
+      branch.innerHTML +=
+      `<option>${item}</option>`;
+
+    });
+
+  }
+
+  for(let i=1;i<=10;i++){
+
+    room.innerHTML +=
+    `<option>ห้อง ${i}</option>`;
+
+  }
+
+}
+
+updateOptions();
+
+async function uploadPDF(){
+
+  alert("กำลังสร้างและอัปโหลด PDF...");
+
+  const element =
+    document.getElementById("reportArea");
+
+  const opt = {
+
+    margin:[0.3,0.3,0.3,0.3],
+
+    filename:'homeroom-report.pdf',
+
+    image:{
+      type:'jpeg',
+      quality:1
+    },
+
+    html2canvas:{
+
+      scale:3,
+
+      useCORS:true,
+
+      scrollY:0,
+
+      windowWidth: document.body.scrollWidth,
+
+      windowHeight: document.body.scrollHeight
+    },
+
+    pagebreak:{
+
+      mode:['avoid-all','css','legacy']
+
+    },
+
+    jsPDF:{
+      unit:'mm',
+      format:'a4',
+      orientation:'portrait'
+    }
+
+  };
+
+  const pdfBlob = await html2pdf()
+    .set(opt)
+    .from(element)
+    .outputPdf('blob');
+
+  const reader = new FileReader();
+
+  reader.readAsDataURL(pdfBlob);
+
+  reader.onloadend = async function(){
+
+    const base64data =
+      reader.result.split(',')[1];
+
+    const response = await fetch(
+
+      "https://script.google.com/macros/s/AKfycbwN-vnp5tl95IxEv3wXHkCLCyFHzlwzWjuG5QI2tpwTv5O51hA_7422dxApEbxt2uGp9g/exec",
+
+      {
+
+        method:"POST",
+
+        body:JSON.stringify({
+
+          filename:
+            "homeroom-report.pdf",
+
+          pdf:base64data
+
+        })
+
+      }
+
+    );
+
+    const result =
+      await response.json();
+
+    alert(
+      "ส่งแบบประเมินเรียบร้อย\n\nไฟล์ถูกอัปโหลดเข้า Google Drive แล้ว"
+    );
+
+    window.open(result.url,'_blank');
+
+  };
+
+}
+
+</script>
+
+</body>
+</html>
+
